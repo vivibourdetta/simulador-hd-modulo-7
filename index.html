@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Simulador del Módulo 6 - Evaluación, retroalimentación y datos</title>
+<title>Simulador del Módulo 7 - Evaluación, retroalimentación y datos</title>
 <style>
 :root{--ink:#1f1f1f;--muted:#5f6368;--line:#dadce0;--blue:#0b57d0;--guide:#fff8e1;--gline:#f2c94c;--hl:#f9ab00;--ok:#137333;--okbg:#e6f4ea;--warn:#b06000;--forms:#673ab7;--docs:#1a73e8;--sheets:#188038;--teal:#14767c}
 *{box-sizing:border-box}
@@ -238,9 +238,73 @@ body.onb #co{z-index:90}
 @media (prefers-reduced-motion:reduce){.hl,#co{animation:none}}
 .sqlay{display:flex;gap:16px;align-items:flex-start}.sqout{width:190px;flex:none;position:sticky;top:8px;font-size:13px}.sqot{color:var(--muted);margin:0 0 6px}.sqout button{display:block;width:100%;text-align:left;background:none;border:0;padding:4px 6px;border-radius:4px;cursor:pointer;color:inherit;font:inherit}.sqout button.sub{padding-left:18px}.sqout button.on{background:#e8f0fe;color:#1a73e8}.sqh{margin:14px 0 4px;font-size:14px}.sqp{display:block;width:100%;text-align:left;background:none;border:1px dashed transparent;color:#6b6b6b;font:inherit;padding:2px 4px;cursor:text}.sqp.on{border-color:#1a73e8;background:#f8fbff}.sqv{background:#fff2a8}
 @media(max-width:700px){.sqout{display:none}}
+/* ===== Identidad Ceibal (capa visual; no cambia la lógica ni los textos) ===== */
+:root{--turq:#00A096;--marino:#05428F;--tinte:#E0F4F2;--tinte2:#F3FAF9;--cline:#D9E2E5;--ctext:#1D1D1B;
+ --guide:#F3FAF9;--gline:#00A096}
+.cb-top,.banner,.guide,#obub,.dlg>div,.toast,.intro,.pick,.go,.kick{font-family:Montserrat,Verdana,"DejaVu Sans",Geneva,sans-serif}
+:focus-visible{outline-color:#05428F}
+/* Cabecera con logo */
+.cb-top{height:58px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--cline);background:#fff;color:var(--ctext)}
+.cb-top .logo-ceibal{height:30px;width:auto;flex:none;color:var(--ctext)}
+.cb-top .bt{border-left:1px solid var(--cline);padding-left:12px;font-weight:700;font-size:15px;line-height:1.25;min-width:0}
+.cb-top .bt small{display:block;font-weight:500;font-size:12px;color:#5B6166}
+/* Aviso de simulador: franja turquesa clara, como la barra de pasos de los otros simuladores */
+.banner{background:var(--tinte);color:var(--ctext);border-bottom:1px solid #BFE6E1;padding:8px 16px}
+.banner{flex-wrap:nowrap}.banner button{flex:none;white-space:nowrap}@media(max-width:700px){.banner{flex-wrap:wrap}}
+.banner b{background:var(--marino);color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;letter-spacing:.03em}
+.banner button{color:var(--marino);border:2px solid var(--marino);border-radius:999px;background:#fff;font-weight:700;padding:3px 14px}
+.banner button:hover{background:var(--marino);color:#fff}
+/* Marca del asistente simulado: destello en lugar del círculo de colores */
+.brand .dot{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234285f4'/%3E%3Cstop offset='.55' stop-color='%239b72cb'/%3E%3Cstop offset='1' stop-color='%23d96570'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 2c.6 4.9 3.3 8.2 10 10-6.7 1.8-9.4 5.1-10 10-.6-4.9-3.3-8.2-10-10 6.7-1.8 9.4-5.1 10-10z' fill='url(%23g)'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0}
+/* Guía: bloques planos turquesa y marino */
+.guide{background:var(--tinte2);border-left:3px solid var(--turq)}
+.g-top{background:#fff;border-bottom:1px solid var(--cline)}
+.g-top h2{font-weight:800;color:var(--ctext)}
+.g-body h3{font-weight:800;color:var(--ctext)}
+.g-prog{color:#00756D}
+.g-card,.card4{background:#fff;border:1px solid #BFE6E1;border-radius:0}
+.g-card.ok{background:#E3F4E4;border-color:#9fd3a3}
+.g-card.warn{background:#fff;border-color:#F39219}
+.g-btn{background:var(--marino);color:#fff;border-radius:999px;font-weight:700}
+.g-btn:hover{background:#04346f}
+.g-btn.alt{background:#fff;color:var(--marino);border:2px solid var(--marino)}
+.g-btn.alt:hover{background:var(--tinte)}
+.g-copy{background:#fff;border:1px dashed var(--turq);border-radius:0}
+.g-note,.opt{border-radius:0;border-color:var(--cline)}
+.part{border-radius:0}
+.bld textarea{border:1px solid var(--turq);border-radius:0}
+.bld small{color:#3D5560}
+/* Presentación inicial y botones principales */
+#obub{border-radius:0;border-top:4px solid var(--turq)}
+#obub .btnp,.go{background:var(--marino);color:#fff;border-radius:999px;font-weight:700}
+#obub .btns{border-radius:999px;font-weight:600}
+.intro{border-radius:0;background:var(--tinte2);border-left:4px solid var(--turq)}
+.pk{border-radius:0;background:#fff;border:1px solid var(--cline);border-top:3px solid var(--turq);font-family:Montserrat,Verdana,sans-serif}
+.pk:hover,.pk:focus-visible{border-color:var(--turq);background:var(--tinte2)}
+.pk em{color:#00756D}
+@media(max-width:600px){.cb-top{padding:0 10px}.cb-top .bt small{display:none}}
+.g-btn{display:inline-block;max-width:100%;text-align:center}
 </style>
+<script>
+/* SCORM 1.2: avisa a la plataforma el avance. Sin plataforma (GitHub) funciona igual y no guarda nada. */
+var MIN_REC=2,DONE=new Set(),REC_A=['forms'],REC_B=['sheets'];function recOK(){var a=0,b=0;DONE.forEach(function(k){if(REC_A.indexOf(k)>=0)a++;if(REC_B.indexOf(k)>=0)b++});return a>0&&b>0}
+var SC=(function(){function has(w){try{return !!(w&&w.API)}catch(e){return false}}function f(w){var n=0;try{while(w&&!has(w)&&w.parent&&w.parent!==w&&n<12){w=w.parent;n++}}catch(e){return null}return has(w)?w.API:null}
+var api=null,fin=false,t0=Date.now();try{api=f(window)||(window.opener?f(window.opener):null)}catch(e){api=null}
+function g(k){try{return api?String(api.LMSGetValue(k)||''):''}catch(e){return ''}}
+function s(k,v){try{if(api)api.LMSSetValue(k,String(v))}catch(e){}}
+function c(){try{if(api)api.LMSCommit('')}catch(e){}}
+function hms(ms){var t=Math.floor(ms/1000),h=Math.floor(t/3600),m=Math.floor(t%3600/60),x=t%60;return String(h).padStart(4,'0')+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+if(api){try{api.LMSInitialize('')}catch(e){}
+ var st=g('cmi.core.lesson_status');if(!st||st==='not attempted')s('cmi.core.lesson_status','incomplete');
+ try{var d=JSON.parse(g('cmi.suspend_data')||'{}');(d.d||[]).forEach(function(k){DONE.add(k)})}catch(e){}c()}
+function sync(){if(!api)return;s('cmi.suspend_data',JSON.stringify({d:Array.from(DONE)}));if(recOK())s('cmi.core.lesson_status','completed');c()}
+function finish(){if(!api||fin)return;fin=true;sync();s('cmi.core.session_time',hms(Date.now()-t0));s('cmi.core.exit','suspend');c();try{api.LMSFinish('')}catch(e){}}
+window.addEventListener('pagehide',finish);window.addEventListener('beforeunload',finish);
+return {done:function(k){if(!DONE.has(k)){DONE.add(k);sync()}},lms:!!api}})();
+</script>
 </head>
 <body>
+<header class="cb-top"><svg class="logo-ceibal" xmlns="http://www.w3.org/2000/svg" viewBox="105 100 590 220" role="img" aria-label="Ceibal"><path fill="currentColor" d="M301.2,263.3c-31.6,0-54.6-22.5-54.6-53.5c0-30.8,22.8-53.4,54.8-53.4c25.5,0,46,15.3,51,38.6h-20 c-4.5-13-16.7-20.8-31.1-20.8c-19.6,0-34.7,14.6-34.7,35.5c0,21.1,15.2,35.7,34.7,35.7c14.9,0,27.1-8.3,31.5-22.5h20.2 C347.8,247.5,327.3,263.3,301.2,263.3z"/><path fill="currentColor" d="M436.4,223.7c0,2.2-0.2,4.1-0.5,5.9h-56.8c0.6,10.8,9.5,18,20.7,18c7.7,0,13.8-3.1,17.2-9.4h18.3c-5,15.5-19.1,25-36.8,25 c-24.4,0-37.4-18.5-37.4-38.2c0-19.9,13.3-38.3,37.9-38.3C421.2,186.8,436.4,201.9,436.4,223.7z M418.6,217.7 c-1.1-10.3-10.5-16-19.7-16c-8.6,0-17.7,5-19.4,16H418.6z"/><path fill="currentColor" d="M458,153.4c6.1,0,10.6,4.5,10.6,10.6c0,6.3-4.5,10.8-10.6,10.8c-6.3,0-10.8-4.5-10.8-10.8C447.2,158,451.7,153.4,458,153.4z M448.9,188.3h18v73.4h-18V188.3z"/><path fill="currentColor" d="M503.2,154.1v43.5c5.2-6.4,12.8-10.8,25-10.8c20.5,0,36,15.6,36,38c0,22.2-15.6,38.5-36.6,38.5c-12.2,0-20-4.5-25-11 l-1.9,9.4h-15.5V154.1H503.2z M503.2,224.8c0,12.4,9.1,22.7,21.9,22.7c13,0,21.6-10.3,21.6-22.7c0-12.5-8.6-22.2-21.6-22.2 C512.3,202.6,503.2,212.3,503.2,224.8z"/><path fill="currentColor" d="M601.5,263.1c-13.9,0-27.2-6.9-27.2-21.8c0-17.4,14.7-23.5,30.5-23.5h20.3v-3.3c0-8.6-7.2-12.8-15.2-12.8 c-6.6,0-13.6,2.8-14.9,9.5h-17.2c2-17.2,17.2-24.7,32.9-24.7c18.3,0,32.2,9.4,32.2,28.8v26.4c0,4.1,1.9,6.4,5.8,6.4 c0.5,0,0.8,0,1.3-0.2v14.2c-2.2,0.3-4.4,0.5-6.6,0.5c-7.8,0-15.3-2.5-17.1-11.7C620.9,259.7,611.5,263.1,601.5,263.1z M606.6,229.6 c-7.2,0-13.8,2.3-13.8,9.9c0,6.9,5.9,9.5,12.7,9.5c11.4,0,19.2-7,19.6-17.2v-2.2H606.6z"/><path fill="currentColor" d="M679.4,154.1v107.7h-18V154.1H679.4z"/><path style="fill:var(--logo-hoja,#00A096)" d="M199.2,210c0-49.1,29.4-70,29.4-82.2c0-16.2-18-15.3-18-15.3c-54.4,0-94.6,44.8-94.6,97.5 c0,53.9,40.2,97.5,97.2,97.5c9.3,0,15.4-6.9,15.4-15.3C228.6,279.5,199.2,258.4,199.2,210z"/></svg><div class="bt">Simulador del Módulo 7<small>Evaluación, retroalimentación y datos</small></div></header>
 <div class="banner" role="note"><b>SIMULADOR</b> Espacio de práctica: imita las pantallas de Drive, Formularios, Documentos, Gemini y Hojas de cálculo. No usa inteligencia artificial y no se conecta con ninguna cuenta. Los datos son ficticios. No escribas datos personales.<span class="sp"></span><button id="tgGuide" aria-expanded="true">Ocultar guía</button></div>
 <div class="app">
 <main><div class="view" id="view" tabindex="-1"></div></main>
@@ -289,7 +353,7 @@ function render(){closeMenus();const A=APPS[S.app];view.innerHTML=(A.tab?tstrip(
 function runHL(){if(!S.tour){hl();return}const st=TOURS[S.tour].steps[S.step];if(!st||!st.hl){hl();return}const a=typeof st.hl==='function'?st.hl():st.hl;hl(...(a||[]))}
 function emit(ev){if(!S.tour)return;const st=TOURS[S.tour].steps[S.step];if(st&&st.on===ev)setTimeout(next,350);else if(st&&st.sub&&st.sub[ev])setTimeout(()=>hl(...st.sub[ev]),60);else setTimeout(runHL,60)}
 function startTour(k){S.tour=k;S.step=0;S.bt=[];S.cur=0;TOURS[k].start();showStep()}
-function showStep(){const T=TOURS[S.tour],st=T.steps[S.step];if(st.enter)st.enter();
+function showStep(){const T=TOURS[S.tour],st=T.steps[S.step];if(S.step===T.steps.length-1)SC.done(S.tour);if(st.enter)st.enter();
  gBody.innerHTML=`<p class="g-prog">${T.name} - paso ${S.step+1} de ${T.steps.length}</p>`+st.h();bindG();if(st.after)st.after();runHL();gBody.scrollTop=0}
 function next(){S.step++;if(S.step>=TOURS[S.tour].steps.length){guideHome();return}showStep()}
 function bindG(){gBody.querySelectorAll('[data-next]').forEach(b=>b.onclick=next);
@@ -300,7 +364,7 @@ function bindG(){gBody.querySelectorAll('[data-next]').forEach(b=>b.onclick=next
 const cp=(t,label='Copiar en el cuadro')=>`<span class="g-copy">${esc(t)}</span><button class="g-btn" data-put="${esc(t)}">${label}</button>`;
 const cc=t=>`<span class="g-copy">${esc(t)}</span><button class="g-btn" data-copy="${esc(t)}">Copiar</button>`;
 const fill=(id,v,label='Escribir por mí')=>`<button class="g-btn alt" data-fill="${id}" data-v="${esc(v)}">${label}</button>`;
-function guideHome(){S.tour=null;hl();go('home');gBody.innerHTML=`<p class="g-prog">Simulador del Módulo 6</p><h3>Cómo funciona</h3><p>Elige en el centro qué quieres practicar.</p><div class="g-note">Esta guía te indica cada paso.</div><div class="g-note">Una flecha amarilla señala dónde hacer clic o qué leer.</div><div class="g-note">Si te trabas, usa los botones de la guía: escriben por ti.</div><div class="g-note">Las pantallas imitan las herramientas de Google, pero son un simulador: no hay ninguna cuenta conectada y nada se guarda.</div><p style="font-size:13px">Las respuestas de Gemini se obtuvieron en Gemini en diciembre de 2026. Los datos de la planilla son los de la planilla de práctica del módulo (ficticios).</p><button class="g-btn alt" id="gOnb">Ver la presentación</button>`;$('#gOnb').onclick=startOnb}
+function guideHome(){S.tour=null;hl();go('home');gBody.innerHTML=`<p class="g-prog">Simulador del Módulo 7</p><h3>Cómo funciona</h3><p>Elige en el centro qué quieres practicar.</p><div class="g-note">Esta guía te indica cada paso.</div><div class="g-note">Una flecha amarilla señala dónde hacer clic o qué leer.</div><div class="g-note">Si te trabas, usa los botones de la guía: escriben por ti.</div><div class="g-note">Las pantallas imitan las herramientas de Google, pero son un simulador: no hay ninguna cuenta conectada y nada se guarda.</div><p style="font-size:13px">Las respuestas de Gemini se obtuvieron en Gemini en diciembre de 2026. Los datos de la planilla son los de la planilla de práctica del módulo (ficticios).</p><div class="g-card${recOK()?' ok':''}">Recorridos hechos: ${DONE.size} de 6. ${recOK()?'¡Completaste el simulador! Si quieres, sigue con los demás.':'Para completar el simulador, haz "Un cuestionario en Formularios" y "La planilla de seguimiento". Los demás son opcionales.'}</div><button class="g-btn alt" id="gOnb">Ver la presentación</button>`;$('#gOnb').onclick=startOnb}
 $('#gHome').onclick=guideHome;
 const ONB=[['.banner','Esto es un simulador: imita las pantallas de Drive, Formularios, Documentos, Gemini y Hojas de cálculo, pero no usa inteligencia artificial ni se conecta con ninguna cuenta. Los datos son ficticios.','bottom'],
 ['.pick','Aquí eliges qué practicar. Son seis recorridos, cada uno ligado a una o más unidades del módulo.','bottom'],
@@ -340,14 +404,14 @@ function hdr(color,glyph,title,right=''){return `<div class="hdr"><span class="a
 function bindApps(){const b=$('#appsBtn');if(b)b.onclick=e=>{e.stopPropagation();appsMenu(b)}}
 /* ===== portada ===== */
 const APPS={};
-APPS.home={h:()=>`<div class="home"><h1>Simulador del Módulo 6</h1><p class="lead">Evaluación, retroalimentación y datos. Practica con el caso del gráfico de bicicletas y con las herramientas del módulo antes de usarlas con tu cuenta.</p>
+APPS.home={h:()=>`<div class="home"><h1>Simulador del Módulo 7</h1><p class="lead">Evaluación, retroalimentación y datos. Practica con el caso del gráfico de bicicletas y con las herramientas del módulo antes de usarlas con tu cuenta.</p>
 <div class="pick">
-<button class="pk" data-t="sala"><em>6.1, 6.3 y 6.5</em><b>Sala de evaluación</b><span>Lee tres producciones, elige una devolución y decide qué hacer con los datos del grupo.</span></button>
-<button class="pk" data-t="forms"><em>6.1</em><b>Un cuestionario en Formularios</b><span>Crea un cuestionario, marca la respuesta correcta, escribe la retroalimentación y pruébalo como estudiante.</span></button>
-<button class="pk" data-t="gem"><em>6.2 y 6.3</em><b>Rúbrica y devolución con Gemini</b><span>Pide un borrador de rúbrica, revísalo, pásalo a una tabla y convierte tus comentarios en una devolución.</span></button>
-<button class="pk" data-t="docs"><em>6.3</em><b>Comentarios en Documentos</b><span>Comenta una parte del trabajo, lee la respuesta del estudiante y mira el historial de versiones.</span></button>
-<button class="pk" data-t="sheets"><em>6.4</em><b>La planilla de seguimiento</b><span>PROMEDIO, CONTAR.SI, ordenar, filtrar, SI y formato condicional con la planilla de práctica.</span></button>
-<button class="pk" data-t="sec"><em>6.6</em><b>Completa tu secuencia</b><span>Vuelve a una clase para sumar su evidencia, completa la evaluación de la secuencia y revisa las metas.</span></button>
+<button class="pk" data-t="sala"><em>7.1, 7.3 y 7.5 - opcional</em><b>Sala de evaluación</b><span>Lee tres producciones, elige una devolución y decide qué hacer con los datos del grupo.</span></button>
+<button class="pk" data-t="forms"><em>7.1</em><b>Un cuestionario en Formularios</b><span>Crea un cuestionario, marca la respuesta correcta, escribe la retroalimentación y pruébalo como estudiante.</span></button>
+<button class="pk" data-t="gem"><em>7.2 y 7.3 - opcional</em><b>Rúbrica y devolución con Gemini</b><span>Pide un borrador de rúbrica, revísalo, pásalo a una tabla y convierte tus comentarios en una devolución.</span></button>
+<button class="pk" data-t="docs"><em>7.3 - opcional</em><b>Comentarios en Documentos</b><span>Comenta una parte del trabajo, lee la respuesta del estudiante y mira el historial de versiones.</span></button>
+<button class="pk" data-t="sheets"><em>7.4</em><b>La planilla de seguimiento</b><span>PROMEDIO, CONTAR.SI, ordenar, filtrar, SI y formato condicional con la planilla de práctica.</span></button>
+<button class="pk" data-t="sec"><em>7.6 - opcional</em><b>Completa tu secuencia</b><span>Vuelve a una clase para sumar su evidencia, completa la evaluación de la secuencia y revisa las metas.</span></button>
 </div><p class="note">Es un simulador: imita las pantallas, no usa inteligencia artificial y no se conecta con ninguna cuenta. Los códigos E01, E02... son estudiantes ficticios.</p></div>`,
  b:()=>$$('.pk').forEach(b=>b.onclick=()=>startTour(b.dataset.t))};
 
@@ -694,7 +758,7 @@ sala:{name:'Sala de evaluación',start:()=>{Object.assign(SA,{sc:1,prod:'A',ans:
   hl:()=>{const p=PRODS.find(x=>!SA.ans[x.id]);if(!p)return ['#gNext','Cuando termines, sigue','left'];return SA.prod===p.id?['#evSel','Elige qué evidencia ofrece','left']:['#pr'+p.id,'Ahora revisa esta producción']}},
  {enter:()=>{SA.sc=2;go('sala')},h:()=>`<h3>Escena 2: la devolución</h3><p>Elige la devolución que mejor ayuda a la producción A a avanzar.</p><p>Una devolución formativa tiene tres movimientos: reconocer, orientar y proponer.</p><p>Si quieres, escribe tu propia devolución y revísala con las preguntas. Es opcional.</p>${SEG}`,hl:['.panel','Elige una devolución'],sub:{fbA:['#own']}},
  {enter:()=>{SA.sc=3;go('sala')},h:()=>`<h3>Escena 3: los datos del grupo</h3><p>Las barras muestran cuántas producciones tienen nivel 2 o 3 en cada criterio.</p><p>Cambia el criterio y el filtro por nivel para ver qué producciones necesitan apoyo. Después elige una intervención.</p><div class="g-note">Los datos orientan, no etiquetan. No dicen la causa: para eso hay que volver a leer las producciones.</div>${SEG}`,hl:['#bars'],sub:{int:['#gNext','Cuando termines, sigue','left']}},
- {h:()=>`<h3>Lo que harías en tu clase</h3><p>Puedes aplicar el mismo recorrido a una clase de tu secuencia, con otro tema:</p><ol><li>Define una meta que tus estudiantes puedan mostrar con una producción.</li><li>Elige qué evidencia recoger y escribe tres criterios para interpretarla.</li><li>Prepara una devolución modelo que reconozca, oriente y proponga un próximo paso.</li><li>Decide qué datos registrar y qué harías si aparece una dificultad compartida.</li></ol><p>Lo practicas en la unidad 6.6.</p>${FIN}`}]},
+ {h:()=>`<h3>Lo que harías en tu clase</h3><p>Puedes aplicar el mismo recorrido a una clase de tu secuencia, con otro tema:</p><ol><li>Define una meta que tus estudiantes puedan mostrar con una producción.</li><li>Elige qué evidencia recoger y escribe tres criterios para interpretarla.</li><li>Prepara una devolución modelo que reconozca, oriente y proponga un próximo paso.</li><li>Decide qué datos registrar y qué harías si aparece una dificultad compartida.</li></ol><p>Lo practicas en la unidad 7.6.</p>${FIN}`}]},
 forms:{name:'Un cuestionario en Formularios',start:()=>{DRV.folder=null;go('drive')},steps:[
  {enter:()=>go('drive'),h:()=>`<h3>Abre Formularios</h3><p>Hay dos caminos para crear un cuestionario:</p><div class="g-note">Desde Drive: Nuevo, Formularios de Google, Formulario en blanco.</div><div class="g-note">Desde el menú de aplicaciones (los nueve puntos, arriba a la derecha): Formularios, Formulario en blanco.</div><p>Empezamos con un formulario en blanco y lo convertimos en cuestionario.</p><p>La flecha te muestra el primero. Puedes usar cualquiera de los dos.</p>`,hl:['#dNew','Empieza aquí: Nuevo','right'],
   sub:{newMenu:['#mForms','Formularios de Google','right'],formsMenu:['#mFBlank','Elige Formulario en blanco','right'],apps:['#apForms','Formularios'],formsHome:['#fhBlank','Elige Formulario en blanco']},on:'formNew'},
@@ -709,7 +773,7 @@ forms:{name:'Un cuestionario en Formularios',start:()=>{DRV.folder=null;go('driv
   after:()=>{const put=(w)=>{if(w)F.fbW=FBW;else F.fbR=FBR;const t=$('#fbTxt');if(t){const onW=$('#fbTW').getAttribute('aria-selected')==='true';if(onW===w)t.value=w?FBW:FBR;else{(w?$('#fbTW'):$('#fbTR')).click()}}else toast('Guardado en el borrador. Abre "Agregar comentarios sobre la respuesta" para verlo.')};$('#gFbW').onclick=()=>put(true);$('#gFbR').onclick=()=>put(false)}},
  {h:()=>`<h3>Pruébalo como estudiante</h3><p>Abre la vista previa. Elige 8, la respuesta equivocada, para ver qué comentario recibe quien se equivoca. Después envía.</p>`,hl:()=>F.pv?(F.ans?['#pvSend','Envía']:['#pv8','Elige 8','right']):['#fEye','Vista previa'],sub:{pv:['#pv8','Elige 8','right'],pvPick:['#pvSend','Envía']},on:'sent'},
  {h:()=>`<h3>Lo que recibe el estudiante</h3><p>Ve su puntuación, la respuesta correcta y tu comentario, en el momento.</p><p>¿El comentario le dice qué revisar? Si no, ajústalo en la clave de respuesta.</p><p>Después presiona "Volver al editor", arriba a la derecha, y abre la pestaña Respuestas.</p>`,hl:()=>F.pv?['#pvBack','Vuelve al editor','left']:['#tabR','Abre Respuestas'],sub:{pvBack:['#tabR','Abre Respuestas']},on:'resp'},
- {h:()=>`<h3>El resumen de respuestas</h3><p>Formularios cuenta las respuestas por opción. Para practicar, el simulador agrega tres respuestas ficticias.</p><div class="g-note">Si muchos eligen 8, hay una dificultad compartida: leen la altura de la barra y no el valor del eje. Es una pista para la próxima clase.</div><p>El ícono verde, a la derecha de "4 respuestas", pasa los datos a una hoja de cálculo. Es lo que usas en la unidad 6.4.</p>${SEG}`,hl:['#rSheet','Pasa las respuestas a una hoja de cálculo','left']},
+ {h:()=>`<h3>El resumen de respuestas</h3><p>Formularios cuenta las respuestas por opción. Para practicar, el simulador agrega tres respuestas ficticias.</p><div class="g-note">Si muchos eligen 8, hay una dificultad compartida: leen la altura de la barra y no el valor del eje. Es una pista para la próxima clase.</div><p>El ícono verde, a la derecha de "4 respuestas", pasa los datos a una hoja de cálculo. Es lo que usas en la unidad 7.4.</p>${SEG}`,hl:['#rSheet','Pasa las respuestas a una hoja de cálculo','left']},
  {h:()=>`<h3>Ahora en tu clase</h3><ol><li>Crea un cuestionario con una pregunta sobre tu propia meta.</li><li>Escribe distractores que muestren errores posibles.</li><li>Escribe un comentario para las respuestas incorrectas que diga qué revisar.</li><li>Pruébalo en la vista previa antes de compartirlo.</li></ol><div class="g-note">En el aula virtual de CREA hay una herramienta parecida para hacer cuestionarios.</div><div class="g-note">Un cuestionario muestra respuestas delimitadas. Una justificación o un camino de resolución necesitan otros instrumentos, como una rúbrica.</div>${FIN}`}]},
 docs:{name:'Comentarios en Documentos',start:()=>{DC={cmt:''};DRV.folder=null;go('drive')},steps:[
  {h:()=>`<h3>Abre el trabajo</h3><p>El estudiante escribió su respuesta en un documento de Google y lo compartió contigo. Está en tu carpeta 04 Evaluación.</p><ol><li>Abre la carpeta 04 Evaluación.</li><li>Abre el documento Producción A - Bicicletas.</li></ol>`,hl:()=>S.app!=='drive'?null:DRV.folder==='04 Evaluación'?['#docA','Abre el documento']:DRV.folder?['#dUp','Vuelve a Mi unidad']:['#fold3','Abre 04 Evaluación'],on:'docOpen'},
@@ -736,7 +800,7 @@ gem:{name:'Rúbrica y devolución con Gemini',start:()=>{GM={msgs:[],busy:false,
  {h:()=>`<h3>Revísala antes de usarla</h3><p>Es la respuesta que dio Gemini. ¿Qué harías antes de enviarla al estudiante?</p>${[['a','La copio tal cual, ya tiene los tres movimientos','Tiene los tres movimientos, pero es general: no nombra los años ni dónde empieza el eje de este gráfico, y los rótulos no le hacen falta al estudiante.'],['b','La ajusto: le saco los rótulos, la hago más breve y la acerco a su trabajo, con mi voz','Así es. Por ejemplo: "Te fijaste en la altura de las barras. Ahora mira dónde empieza el eje y calcula cuántos estudiantes más hay de verdad". Fíjate también en que usa "vos" (revisá, calculá): ajústala a cómo le hablas a tu grupo.'],['c','Le pido que además ponga la nota','La calificación es una decisión docente, no se delega.']].map(o=>`<label class="opt"><input type="radio" name="g3q" value="${o[0]}" data-f="${esc(o[2])}"> ${o[1]}</label>`).join('')}<div id="g3F" aria-live="polite"></div>`,hl:['.msg-a:last-child','Lee la devolución'],
   after:()=>{$$('[name=g3q]').forEach(r=>r.onchange=()=>{$('#g3F').innerHTML=`<div class="g-card ${r.value==='b'?'ok':''}">${r.dataset.f}</div>${r.value==='b'?'<p>La IA puede sugerir cómo decirlo, pero la valoración de qué aprendió cada estudiante es tuya.</p>'+SEG:''}`;bindG()})}},
  {h:()=>`<h3>Ahora en tu cuenta</h3><p>Completa este pedido con tus datos y pruébalo en Gemini:</p>${cc(PFIN)}<div class="g-note">No pegues trabajos con nombres ni datos de estudiantes. Escribe tú el resumen de lo que observaste.</div><div class="g-note">Si usas la misma estructura con frecuencia, puedes guardarla en una habilidad de Gemini (o en un Gem) con tu rúbrica y los tres movimientos. Así solo le das tus comentarios.</div><p><button class="g-btn" data-next>Practicar: crear una habilidad o un Gem</button></p>${FIN}`},
- {enter:()=>{SK={form:false,n:'',d:'',i:''};if(S.app!=='gem')goTab('gem')},h:()=>`<p class="g-prog">Práctica opcional: una habilidad</p><h3>Abre Personalizar</h3><p>Las habilidades se crean en Personalizar. Guardan instrucciones que usas seguido.</p><div class="g-note">Google está actualizando esta función. Si en tu cuenta no aparece Habilidades, crea un Gem: en la app de Gemini, abre Configuración, Gems. Tiene un nombre y unas instrucciones, como la habilidad. Google anunció que en las cuentas educativas los Gems dejan de funcionar a partir de junio de 2027 y pasan a ser habilidades.</div>`,hl:['#gCustom','Personalizar','right'],on:'custom'},
+ {enter:()=>{SK={form:false,n:'',d:'',i:''};if(S.app!=='gem')goTab('gem')},h:()=>`<p class="g-prog">Práctica opcional: una habilidad</p><h3>Abre Personalizar</h3><p>Las habilidades se crean en Personalizar. Guardan instrucciones que usas seguido.</p><div class="g-note">Las habilidades van a ocupar el lugar de los Gems, que Google prevé retirar de las cuentas educativas a partir de junio de 2027. Si en tu cuenta todavía no aparece Habilidades, crea un Gem: se arma de la misma manera, con un nombre y unas instrucciones.</div>`,hl:['#gCustom','Personalizar','right'],on:'custom'},
  {h:()=>`<h3>Crea una habilidad</h3><p>Usa Crear, Crear manualmente. Así ves qué tiene adentro.</p>`,hl:()=>SK.form?null:['#skNew','Crear','left'],sub:{crearMenu:['#crearMan','Crear manualmente','left']},on:'skForm'},
  {h:()=>`<h3>Nombre, descripción e instrucciones</h3><p>La descripción dice cuándo usarla. Las instrucciones dicen qué hacer, con los tres movimientos y tu rúbrica.</p>${fill('fN',SKN,'Escribir el nombre')}${fill('fD',SKD,'Escribir la descripción')}${fill('fI',SKI,'Escribir las instrucciones')}<span class="g-copy">${esc(SKI)}</span><div class="g-note">Las instrucciones piden escribir con "tú", sin rótulos y sin agregar logros. Son los ajustes que hiciste a mano con la devolución anterior.</div><p>Después presiona Crear.</p>`,hl:['#fI','Completa los tres campos','left'],sub:{},on:'skCreated'},
  {h:()=>`<h3>Usa tu habilidad</h3><p>Escribe / en el cuadro y elige devolucion-formativa. Puedes hacerlo antes o después de escribir los comentarios. Después envía.</p>${cp(PSK,'Copiar los comentarios en el cuadro')}`,hl:()=>GM.skill?($('#gInp')&&$('#gInp').value.trim()?['#gSend','Envía','left']:['#gBody [data-put]','Ahora los comentarios','left']):['#gInp','Escribe / aquí'],sub:{slash:['#slashSk','Elige tu habilidad']},on:'g4'},
@@ -765,7 +829,7 @@ sec:{name:'Completa tu secuencia',start:()=>{SQ={sec:'me',cur:null};DRV.folder=n
  {h:()=>`<h3>Amplía la clase con su evidencia</h3><p>Relee la clase y pregúntate: ¿qué producen aquí mis estudiantes que muestre su avance hacia la meta?</p><p>Haz clic en el apartado Cómo reconozco lo aprendido y escribe.</p>${sqW('ev3')}<div class="g-note">El texto gris dice qué va en cada apartado y en qué módulo. Al escribir, desaparece.</div>`,hl:()=>sqHL(['ev3']),after:bindSq,on:'f_ev3'},
  {h:()=>`<h3>Una evidencia por clase</h3><p>En tu secuencia, haz lo mismo en cada clase. Si en alguna no encuentras evidencia, quizás esa clase necesita un cambio en lo que hacen los estudiantes.</p>${SEG}`,hl:['#sv-ev3','La clase ampliada']},
  {h:()=>`<h3>La evaluación de la secuencia</h3><p>Esta parte se completa en este módulo. Ábrela desde el esquema.</p>`,hl:['#o-ev','Evaluación de la secuencia','bottom'],on:'sec_ev'},
- {h:()=>`<h3>Tipos y herramientas</h3><p>Anota qué tipos de evaluación usas y en qué clase, y las herramientas que preparaste en la unidad 6.6, con su enlace.</p>${sqW('tip')} ${sqW('her')}`,hl:()=>sqHL(['tip','her']),after:bindSq,on:'f_th'},
+ {h:()=>`<h3>Tipos y herramientas</h3><p>Anota qué tipos de evaluación usas y en qué clase, y las herramientas que preparaste en la unidad 7.6, con su enlace.</p>${sqW('tip')} ${sqW('her')}`,hl:()=>sqHL(['tip','her']),after:bindSq,on:'f_th'},
  {h:()=>`<h3>Decisión de mejora y carpeta</h3><p>La decisión de mejora une lo que observas con lo que vas a hacer. Después pega el enlace a 04 Evaluación.</p>${sqW('dec')} ${sqW('car')}`,hl:()=>sqHL(['dec','car']),after:bindSq,on:'f_dc'},
  {h:()=>`<h3>Revisa tus metas</h3><p>Con las evidencias escritas, vuelve a las metas desde el esquema.</p>`,hl:['#o-me','Metas y desafío','bottom'],on:'sec_me'},
  {h:()=>`<h3>¿Siguen diciendo lo mismo?</h3><p>Pon cada evidencia al lado de la meta. Aquí, el borrador y el informe muestran si juzgan el título y lo justifican con datos: la meta se sostiene.</p><div class="g-note">Si una meta no tiene evidencia en ninguna clase, ajusta la meta o suma una evidencia.</div><h3>Ahora en tu secuencia</h3><ol><li>Abre tu documento Mi secuencia didáctica.</li><li>Completa el apartado Cómo reconozco lo aprendido en cada clase.</li><li>Completa la parte Evaluación de la secuencia.</li><li>Relee tus metas y ajusta lo que haga falta.</li></ol>${FIN}`,hl:['#sqPage','Tus metas']}]}
