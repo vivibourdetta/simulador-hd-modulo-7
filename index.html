@@ -286,8 +286,7 @@ body.onb #co{z-index:90}
 .g-btn{display:inline-block;max-width:100%;text-align:center}
 
 .g-btn:disabled{opacity:.45;cursor:not-allowed}
-.pk{position:relative}.pk-ok{display:inline-block;align-self:flex-start;width:auto;margin-top:8px;font-size:12px;font-weight:700;color:#137333;background:#E3F4E4;border:1px solid #9fd3a3;padding:2px 8px}
-.pk.pk-done{border-top-color:#137333}
+.pk.hecho{position:relative}.pk.hecho em{display:block;padding-right:70px}.pk.hecho::after{content:"✓ Hecho";position:absolute;top:8px;right:10px;background:#e6f4ea;color:#137333;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px}
 .g-in{width:100%;box-sizing:border-box;border:1px solid #9aa0a6;padding:8px 10px;font:inherit;margin:6px 0}
 .g-chart svg{width:100%;height:auto}
 .g-step{font-size:12px;font-weight:700;color:#00756D;text-transform:uppercase;letter-spacing:.04em}
@@ -309,8 +308,7 @@ if(api){try{api.LMSInitialize('')}catch(e){}
 function sync(){if(!api)return;s('cmi.suspend_data',JSON.stringify({d:Array.from(DONE)}));if(recOK())s('cmi.core.lesson_status','completed');c()}
 function finish(){if(!api||fin)return;fin=true;sync();s('cmi.core.session_time',hms(Date.now()-t0));s('cmi.core.exit','suspend');c();try{api.LMSFinish('')}catch(e){}}
 window.addEventListener('pagehide',finish);window.addEventListener('beforeunload',finish);
-if(!api){try{JSON.parse(localStorage.getItem('simHD7')||'[]').forEach(function(k){DONE.add(k)})}catch(e){}}
-return {done:function(k){if(!DONE.has(k)){DONE.add(k);sync();if(!api){try{localStorage.setItem('simHD7',JSON.stringify(Array.from(DONE)))}catch(e){}}}},lms:!!api}})();
+return {done:function(k){if(!DONE.has(k)){DONE.add(k);sync()}},lms:!!api}})();
 </script>
 </head>
 <body>
@@ -374,7 +372,7 @@ function bindG(){gBody.querySelectorAll('[data-next]').forEach(b=>b.onclick=next
 const cp=(t,label='Copiar en el cuadro')=>`<span class="g-copy">${esc(t)}</span><button class="g-btn" data-put="${esc(t)}">${label}</button>`;
 const cc=t=>`<span class="g-copy">${esc(t)}</span><button class="g-btn" data-copy="${esc(t)}">Copiar</button>`;
 const fill=(id,v,label='Escribir por mí')=>`<button class="g-btn alt" data-fill="${id}" data-v="${esc(v)}">${label}</button>`;
-function markDone(){document.querySelectorAll('.pk[data-t]').forEach(function(b){if(DONE.has(b.dataset.t)&&!b.querySelector('.pk-ok')){b.classList.add('pk-done');b.insertAdjacentHTML('beforeend','<span class="pk-ok">✓ Hecho</span>')}})}
+function markDone(){document.querySelectorAll('.pk[data-t]').forEach(function(b){b.classList.toggle('hecho',DONE.has(b.dataset.t))})}
 function guideHome(){S.tour=null;hl();go('home');markDone();gBody.innerHTML=`<p class="g-prog">Simulador del Módulo 7</p><h3>Cómo funciona</h3><p>Elige en el centro qué quieres practicar.</p><div class="g-note">Esta guía te indica cada paso.</div><div class="g-note">Una flecha amarilla señala dónde hacer clic o qué leer.</div><div class="g-note">Si te trabas, usa los botones de la guía: escriben por ti.</div><div class="g-note">Las pantallas imitan las herramientas de Google, pero son un simulador: no hay ninguna cuenta conectada y nada se guarda.</div><p style="font-size:13px">Las respuestas de Gemini se obtuvieron en Gemini en diciembre de 2026. Los datos de la planilla son los de la planilla de práctica del módulo (ficticios).</p><div class="g-card${recOK()?' ok':''}">Recorridos hechos: ${DONE.size} de 6. ${recOK()?'¡Completaste el simulador! Si quieres, sigue con los demás.':'Para completar el simulador, haz "Un cuestionario en Formularios" y "La planilla de seguimiento". Los demás son opcionales.'}</div><button class="g-btn alt" id="gOnb">Ver la presentación</button>`;$('#gOnb').onclick=startOnb}
 $('#gHome').onclick=guideHome;
 const ONB=[['.banner','Esto es un simulador: imita las pantallas de Drive, Formularios, Documentos, Gemini y Hojas de cálculo, pero no usa inteligencia artificial ni se conecta con ninguna cuenta. Los datos son ficticios.','bottom'],
